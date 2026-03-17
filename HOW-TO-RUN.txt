@@ -1,0 +1,240 @@
+╔══════════════════════════════════════════════════════════════════╗
+║           RIDE RAKSHA — FULL STACK PROJECT                      ║
+║           On-Demand Vehicle Service Platform                     ║
+╚══════════════════════════════════════════════════════════════════╝
+
+DEMO LOGIN (works without backend setup):
+  Phone:    9876543210
+  Password: demo1234
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+WHAT YOU NEED INSTALLED FIRST
+──────────────────────────────
+1. Node.js v18 or higher  →  https://nodejs.org
+2. MongoDB Community      →  https://www.mongodb.com/try/download/community
+   (OR use free MongoDB Atlas cloud: https://cloud.mongodb.com)
+3. A code editor like VS Code (optional but helpful)
+
+Check your versions by running in terminal:
+  node --version     (should be 18+)
+  npm --version      (should be 9+)
+  mongod --version   (if using local MongoDB)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PROJECT STRUCTURE
+─────────────────
+RideRaksha/
+  ├── frontend/       ← React + Vite + TailwindCSS + Three.js + GSAP
+  ├── backend/        ← Node.js + Express + MongoDB + Socket.IO
+  ├── package.json    ← Root scripts (run both together)
+  └── HOW-TO-RUN.txt  ← This file
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1 — SETUP BACKEND (.env file)
+────────────────────────────────────
+Open a terminal and go into the backend folder:
+
+  cd RideRaksha/backend
+
+Copy the example env file:
+
+  cp .env.example .env          (Mac/Linux)
+  copy .env.example .env        (Windows)
+
+Open .env in any text editor and fill in:
+
+  MONGO_URI=mongodb://localhost:27017/rideraksha
+  JWT_SECRET=any-random-string-at-least-32-characters-long
+  JWT_REFRESH_SECRET=another-random-string-here
+
+  ✅ That's all you NEED to start.
+
+  (Optional — only if you want payments/email/Cloudinary to work):
+  RAZORPAY_KEY_ID=rzp_test_...
+  RAZORPAY_KEY_SECRET=...
+  SMTP_HOST=smtp.gmail.com
+  SMTP_PORT=587
+  SMTP_USER=your@email.com
+  SMTP_PASS=your-app-password
+  CLOUDINARY_CLOUD_NAME=...
+  CLOUDINARY_API_KEY=...
+  CLOUDINARY_API_SECRET=...
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 2 — INSTALL DEPENDENCIES
+───────────────────────────────
+From the RideRaksha root folder:
+
+  cd RideRaksha
+
+Install backend packages:
+  cd backend && npm install && cd ..
+
+Install frontend packages:
+  cd frontend && npm install && cd ..
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 3 — START MONGODB
+───────────────────────
+If using LOCAL MongoDB, start it first:
+
+  Mac/Linux:   mongod
+  Windows:     net start MongoDB
+
+  (Or use MongoDB Compass GUI — just open the app)
+
+If using ATLAS (cloud), just paste your Atlas connection string
+into .env as MONGO_URI and skip this step.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 4 — SEED DEMO DATA (OPTIONAL BUT RECOMMENDED)
+────────────────────────────────────────────────────
+This creates demo users and mechanics in your database:
+
+  cd RideRaksha/backend
+  node utils/seeder.js
+
+You should see:
+  ✅ MongoDB connected
+  👤 User created: Arjun Mehta
+  👤 User created: Priya Nair
+  🔧 Mechanic created: Rajan Kumar
+  🔧 Mechanic created: Suresh Patel
+  🔧 Mechanic created: Vijay Singh
+  ✅ Database seeded successfully!
+  Demo credentials: 9876543210 / demo1234
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 5 — RUN THE PROJECT
+─────────────────────────
+
+OPTION A — Run both with one command (from RideRaksha root):
+  npm install           (installs concurrently)
+  npm run dev
+
+OPTION B — Run them separately (two terminal windows):
+
+  Terminal 1 — Backend:
+    cd RideRaksha/backend
+    npm run dev
+
+  Terminal 2 — Frontend:
+    cd RideRaksha/frontend
+    npm run dev
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 6 — OPEN IN BROWSER
+──────────────────────────
+  Frontend → http://localhost:5173
+  Backend  → http://localhost:5000
+  Health   → http://localhost:5000/health
+
+  LOGIN:  Phone: 9876543210   Password: demo1234
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TROUBLESHOOTING
+────────────────
+
+"Cannot find module" error:
+  → Run npm install again inside backend/ AND frontend/
+
+"MongoDB connection failed":
+  → Make sure mongod is running (Step 3)
+  → Check MONGO_URI in .env
+
+"Port already in use":
+  → Backend: change PORT=5000 in .env to PORT=5001
+  → Frontend: edit vite.config.js → server.port: 5174
+
+"CORS error in browser":
+  → Make sure backend .env has CLIENT_URL=http://localhost:5173
+
+Frontend shows blank page:
+  → Check browser console (F12)
+  → Make sure you ran npm install in frontend/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ALL API ENDPOINTS
+─────────────────
+BASE URL: http://localhost:5000/api/v1
+
+  AUTH:
+    POST  /auth/register
+    POST  /auth/login
+    POST  /auth/logout
+    GET   /auth/me
+
+  BOOKINGS:
+    GET   /bookings          (my bookings)
+    POST  /bookings          (create booking)
+    GET   /bookings/:id
+    DELETE /bookings/:id     (cancel)
+    PATCH /bookings/:id/status
+    PATCH /bookings/:id/accept  (mechanic only)
+
+  MECHANICS:
+    GET   /mechanics?lat=23.02&lng=72.57&radius=15000
+    GET   /mechanics/:id
+    POST  /mechanics/register
+    PATCH /mechanics/availability
+
+  SERVICES:
+    GET   /services
+    GET   /services/:slug
+
+  PAYMENTS:
+    POST  /payments/create-order
+    POST  /payments/verify
+    POST  /payments/webhook
+
+  REWARDS:
+    GET   /rewards/my
+    POST  /rewards/redeem
+    GET   /rewards/leaderboard
+
+  NOTIFICATIONS:
+    GET   /notifications
+    PATCH /notifications/read-all
+
+  SUBSCRIPTIONS:
+    GET   /subscriptions/plans
+    POST  /subscriptions/subscribe
+
+  ADMIN (admin role required):
+    GET   /admin/stats
+    GET   /admin/users
+    GET   /admin/mechanics/pending
+    PATCH /admin/mechanics/:id/approve
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TECH STACK SUMMARY
+───────────────────
+  Frontend:   React 18, React Router, Vite
+  Styling:    TailwindCSS 3 (custom config), CSS Variables
+  3D:         Three.js r160 (particle network)
+  Animation:  GSAP 3 + ScrollTrigger
+  State:      Zustand + React Context
+  HTTP:       Axios (auto-refresh token interceptor)
+  Real-time:  Socket.IO
+  Backend:    Node.js 18, Express.js
+  Database:   MongoDB + Mongoose
+  Auth:       JWT (access + refresh) + HttpOnly cookies
+  Payments:   Razorpay
+  Email:      Nodemailer
+  Logging:    Winston
+  Security:   Helmet, CORS, Rate Limit, HPP, Mongo Sanitize
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Made with ♥ in India 🇮🇳  |  Ride Raksha © 2026
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
